@@ -1,0 +1,209 @@
+[
+  {
+    "id": "Qwen/Qwen3-30B-A3B-GGUF:q4_k_m",
+    "name": "Qwen 3 30B-A3B MoE (GGUF · Hibrit)",
+    "category": "Büyük Modeller — Hibrit GPU + RAM (8 GB VRAM'de 14B–32B)",
+    "params_b": 30.5,
+    "size_gb": 17.3,
+    "gguf": true,
+    "note": "30B zeka ama her kelimede sadece 3.3B aktif! RTX 4060 (8GB VRAM + RAM) üzerinde 15-25 tok/sn hızda çalışır",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF:q3_k_m",
+    "name": "Qwen 2.5 Coder 32B (GGUF Q3_K_M · Hibrit)",
+    "category": "Büyük Modeller — Hibrit GPU + RAM (8 GB VRAM'de 14B–32B)",
+    "params_b": 32.5,
+    "size_gb": 15.8,
+    "gguf": true,
+    "note": "RTX 4060 (8GB VRAM) + 16GB RAM sistemler için özel 3-bit sıkıştırmalı 32B kod modeli (GPU+RAM hibrit)",
+    "tools": true
+  },
+  {
+    "id": "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF:IQ3_M",
+    "name": "DeepSeek R1 Distill 32B (GGUF IQ3_M · Hibrit)",
+    "category": "Büyük Modeller — Hibrit GPU + RAM (8 GB VRAM'de 14B–32B)",
+    "params_b": 32.5,
+    "size_gb": 14.2,
+    "gguf": true,
+    "note": "8GB VRAM + 16GB RAM'de çalışabilen 32B derin akıl yürütme (<think>) modeli",
+    "tools": false
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF:q4_k_m",
+    "name": "Qwen 2.5 Coder 14B (GGUF Q4_K_M · Hibrit)",
+    "category": "Büyük Modeller — Hibrit GPU + RAM (8 GB VRAM'de 14B–32B)",
+    "params_b": 14.8,
+    "size_gb": 8.9,
+    "gguf": true,
+    "note": "RTX 4060 8GB VRAM'de %80'i GPU'ya sığar, sadece ~2GB RAM kullanır; çok hızlı ve yüksek kaliteli 14B",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF:q4_k_m",
+    "name": "Qwen 2.5 Coder 32B (GGUF Q4_K_M · Hibrit)",
+    "category": "Büyük Modeller — Hibrit GPU + RAM (8 GB VRAM'de 14B–32B)",
+    "params_b": 32.5,
+    "size_gb": 19.8,
+    "gguf": true,
+    "note": "8GB+ VRAM ve 24GB/32GB Sistem RAM bulunan bilgisayarlar için 4-bit 32B amiral gemisi",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "name": "Qwen 2.5 Coder 7B Instruct",
+    "category": "Orta Seviye — Tamamen GPU (6–8 GB VRAM)",
+    "params_b": 7.62,
+    "size_gb": 15.2,
+    "note": "8 GB ekran kartları (RTX 4060 vb.) için tamamen VRAM içinde en hızlı kod modeli",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen3-8B",
+    "name": "Qwen 3 8B",
+    "category": "Orta Seviye — Tamamen GPU (6–8 GB VRAM)",
+    "params_b": 8.19,
+    "size_gb": 16.4,
+    "note": "Yeni nesil hibrit düşünme ve güçlü araç çağırma; 8 GB VRAM ile uyumlu",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "name": "Qwen 2.5 7B Instruct",
+    "category": "Orta Seviye — Tamamen GPU (6–8 GB VRAM)",
+    "params_b": 7.62,
+    "size_gb": 15.2,
+    "note": "Türkçe, genel sohbet ve araç kullanımında dengeli 7B model",
+    "tools": true
+  },
+  {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "name": "DeepSeek R1 Distill Qwen 7B",
+    "category": "Orta Seviye — Tamamen GPU (6–8 GB VRAM)",
+    "params_b": 7.62,
+    "size_gb": 15.2,
+    "note": "Güçlü adım adım akıl yürütme ve algoritma çözümü (8 GB VRAM)",
+    "tools": false
+  },
+  {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "name": "Llama 3.1 8B Instruct",
+    "category": "Orta Seviye — Tamamen GPU (6–8 GB VRAM)",
+    "params_b": 8.03,
+    "size_gb": 16.1,
+    "note": "Meta'nın popüler 8B modeli (Gated: HF token ve lisans onayı gerekir)",
+    "gated": true,
+    "tools": true
+  },
+  {
+    "id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "name": "Mistral 7B Instruct v0.3",
+    "category": "Orta Seviye — Tamamen GPU (6–8 GB VRAM)",
+    "params_b": 7.25,
+    "size_gb": 14.5,
+    "note": "Araç çağırma destekli hızlı 7B model (Gated: HF token gerekir)",
+    "gated": true,
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "name": "Qwen 2.5 Coder 1.5B Instruct",
+    "category": "Hafif & Çok Hızlı (4–6 GB VRAM)",
+    "params_b": 1.54,
+    "size_gb": 3.1,
+    "note": "Çok hızlı yanıt, 4 GB VRAM kartlar ve dizüstüler için ideal kod asistanı",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "name": "Qwen 2.5 Coder 3B Instruct",
+    "category": "Hafif & Çok Hızlı (4–6 GB VRAM)",
+    "params_b": 3.09,
+    "size_gb": 6.2,
+    "note": "Düşük VRAM'de hız ve kod kalitesi dengesi, ajan modu destekli",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen3-4B-Instruct-2507",
+    "name": "Qwen 3 4B Instruct",
+    "category": "Hafif & Çok Hızlı (4–6 GB VRAM)",
+    "params_b": 4.02,
+    "size_gb": 8.0,
+    "note": "Yeni nesil Qwen3; güçlü araç kullanımı ve ajan modu için çok başarılı",
+    "tools": true
+  },
+  {
+    "id": "meta-llama/Llama-3.2-3B-Instruct",
+    "name": "Llama 3.2 3B Instruct",
+    "category": "Hafif & Çok Hızlı (4–6 GB VRAM)",
+    "params_b": 3.21,
+    "size_gb": 6.4,
+    "note": "Meta'nın hafif ve hızlı çok dilli modeli (Gated: HF token gerekir)",
+    "gated": true,
+    "tools": true
+  },
+  {
+    "id": "microsoft/Phi-4-mini-instruct",
+    "name": "Phi-4 Mini Instruct (3.8B)",
+    "category": "Hafif & Çok Hızlı (4–6 GB VRAM)",
+    "params_b": 3.84,
+    "size_gb": 7.7,
+    "note": "Microsoft'un mantık, matematik ve kod odaklı kompakt modeli",
+    "tools": true
+  },
+  {
+    "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "name": "SmolLM2 1.7B Instruct",
+    "category": "Hafif & Çok Hızlı (4–6 GB VRAM)",
+    "params_b": 1.71,
+    "size_gb": 3.4,
+    "note": "Çok düşük bellek tüketimi, açık erişimli hızlı sohbet modeli",
+    "tools": false
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "name": "Qwen 2.5 Coder 14B Instruct (Safetensors)",
+    "category": "Yüksek VRAM (12–16 GB)",
+    "params_b": 14.8,
+    "size_gb": 29.5,
+    "note": "12–16 GB VRAM kartlarda (4-bit) üst düzey kodlama ve ajan performansı",
+    "tools": true
+  },
+  {
+    "id": "Qwen/Qwen3-14B",
+    "name": "Qwen 3 14B (Safetensors)",
+    "category": "Yüksek VRAM (12–16 GB)",
+    "params_b": 14.8,
+    "size_gb": 29.6,
+    "note": "12–16 GB VRAM için güçlü çok adımlı ajan ve kod modeli",
+    "tools": true
+  },
+  {
+    "id": "microsoft/phi-4",
+    "name": "Microsoft Phi-4 (14B)",
+    "category": "Yüksek VRAM (12–16 GB)",
+    "params_b": 14.7,
+    "size_gb": 29.4,
+    "note": "Matematik, mantık ve kodlamada kendi boyutunun en iyilerinden",
+    "tools": false
+  },
+  {
+    "id": "google/gemma-3-12b-it",
+    "name": "Gemma 3 12B Instruct",
+    "category": "Yüksek VRAM (12–16 GB)",
+    "params_b": 12.2,
+    "size_gb": 24.4,
+    "note": "Google'ın güncel 12B modeli, geniş bağlam ve çok dilli destek (Gated: HF token)",
+    "gated": true,
+    "tools": false
+  },
+  {
+    "id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "name": "Qwen 2.5 Coder 32B Instruct (Safetensors)",
+    "category": "Üst Seviye (24 GB+ VRAM)",
+    "params_b": 32.5,
+    "size_gb": 65.0,
+    "note": "24 GB+ VRAM (RTX 3090 / 4090) için Safetensors sürümü",
+    "tools": true
+  }
+]
