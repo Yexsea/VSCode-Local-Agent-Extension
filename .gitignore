@@ -1,0 +1,19 @@
+# Derleme çıktıları (npm run build ile yeniden üretilir)
+node_modules/
+dist/
+media/dist/
+out/
+out-test/
+*.vsix
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+python/.venv/
+
+# Yerel / gizli
+.env
+*.log
+.DS_Store
+Thumbs.db

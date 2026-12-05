@@ -1,0 +1,456 @@
+{
+  "name": "yerel-ajan",
+  "displayName": "Yerel Ajan",
+  "description": "Ekran kartınızda (CUDA) yerel LLM'leri kendi Python motoruyla (transformers + PyTorch, GGUF için llama.cpp) çalıştıran, çalışma klasöründe kod okuyup yazan ajan.",
+  "version": "0.1.6",
+  "publisher": "yexsea",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yexsea/VSCode-Local-Agent-Extension.git"
+  },
+  "homepage": "https://github.com/Yexsea/VSCode-Local-Agent-Extension#readme",
+  "bugs": {
+    "url": "https://github.com/Yexsea/VSCode-Local-Agent-Extension/issues"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "local llm",
+    "agent",
+    "cuda",
+    "transformers",
+    "huggingface",
+    "qwen",
+    "gguf",
+    "llama.cpp",
+    "offline"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "yerelAjan",
+          "title": "Yerel Ajan",
+          "icon": "media/icon.svg",
+          "when": "yerelAjan.noSecondarySidebar"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "yerelAjanSecondary",
+          "title": "Yerel Ajan",
+          "icon": "media/icon.svg",
+          "when": "!yerelAjan.noSecondarySidebar"
+        }
+      ]
+    },
+    "views": {
+      "yerelAjan": [
+        {
+          "type": "webview",
+          "id": "yerelAjan.chat",
+          "name": "Yerel Ajan",
+          "when": "yerelAjan.noSecondarySidebar"
+        }
+      ],
+      "yerelAjanSecondary": [
+        {
+          "type": "webview",
+          "id": "yerelAjan.chatSecondary",
+          "name": "Yerel Ajan",
+          "when": "!yerelAjan.noSecondarySidebar"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "yerelAjan.openChat",
+        "title": "Sohbeti Aç",
+        "category": "Yerel Ajan",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "yerelAjan.newChat",
+        "title": "Yeni Sohbet",
+        "category": "Yerel Ajan",
+        "icon": "$(add)"
+      },
+      {
+        "command": "yerelAjan.history",
+        "title": "Sohbet Geçmişi",
+        "category": "Yerel Ajan",
+        "icon": "$(history)"
+      },
+      {
+        "command": "yerelAjan.selectModel",
+        "title": "Model Seç",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.downloadModel",
+        "title": "Model İndir (Hugging Face / URL)",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.openModelManager",
+        "title": "Model Yöneticisini Aç",
+        "category": "Yerel Ajan",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "yerelAjan.wakeBackend",
+        "title": "Yerel Motoru Başlat",
+        "category": "Yerel Ajan",
+        "icon": "$(play)"
+      },
+      {
+        "command": "yerelAjan.stopBackend",
+        "title": "Yerel Motoru Kapat (Uyut)",
+        "category": "Yerel Ajan",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "yerelAjan.restartBackend",
+        "title": "Backend'i Yeniden Başlat",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.openProjectRules",
+        "title": "Proje Kuralları Dosyasını Aç (.yerel-ajan.md)",
+        "category": "Yerel Ajan",
+        "icon": "$(book)"
+      },
+      {
+        "command": "yerelAjan.showLogs",
+        "title": "Logları Göster",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.setupPython",
+        "title": "Python Ortamını Kur / Onar",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.setHfToken",
+        "title": "Hugging Face Token Ayarla",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.unloadModel",
+        "title": "Modeli Bellekten Boşalt",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.explainSelection",
+        "title": "Yerel Ajan: Seçimi Açıkla",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.fixSelection",
+        "title": "Yerel Ajan: Seçimi Düzelt",
+        "category": "Yerel Ajan"
+      },
+      {
+        "command": "yerelAjan.addSelectionToChat",
+        "title": "Yerel Ajan: Sohbete Ekle",
+        "category": "Yerel Ajan"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "yerelAjan.newChat",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "navigation@1"
+        },
+        {
+          "command": "yerelAjan.history",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "navigation@2"
+        },
+        {
+          "command": "yerelAjan.openModelManager",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "navigation@3"
+        },
+        {
+          "command": "yerelAjan.selectModel",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "1_model"
+        },
+        {
+          "command": "yerelAjan.downloadModel",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "1_model"
+        },
+        {
+          "command": "yerelAjan.unloadModel",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "1_model"
+        },
+        {
+          "command": "yerelAjan.wakeBackend",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@1"
+        },
+        {
+          "command": "yerelAjan.stopBackend",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@2"
+        },
+        {
+          "command": "yerelAjan.restartBackend",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@3"
+        },
+        {
+          "command": "yerelAjan.openProjectRules",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@4"
+        },
+        {
+          "command": "yerelAjan.setHfToken",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@5"
+        },
+        {
+          "command": "yerelAjan.setupPython",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@6"
+        },
+        {
+          "command": "yerelAjan.showLogs",
+          "when": "view == yerelAjan.chat || view == yerelAjan.chatSecondary",
+          "group": "2_setup@7"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "yerelAjan.editorMenu",
+          "group": "1_yerelAjan"
+        }
+      ],
+      "yerelAjan.editorMenu": [
+        {
+          "command": "yerelAjan.explainSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "yerelAjan.fixSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "yerelAjan.addSelectionToChat"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "yerelAjan.editorMenu",
+        "label": "Yerel Ajan"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "yerelAjan.openChat",
+        "key": "ctrl+alt+y"
+      },
+      {
+        "command": "yerelAjan.addSelectionToChat",
+        "key": "ctrl+alt+l",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Yerel Ajan",
+      "properties": {
+        "yerelAjan.pythonPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Backend için Python yolu. Boşsa `%USERPROFILE%\\.yerel-ajan\\venv` kullanılır; yoksa kurulum sihirbazı venv oluşturur. Güvenlik nedeniyle yalnızca kullanıcı ayarlarından okunur.",
+          "scope": "machine"
+        },
+        "yerelAjan.modelsDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Modellerin indirileceği klasör. Boşsa `%USERPROFILE%\\.yerel-ajan\\models`.",
+          "scope": "machine"
+        },
+        "yerelAjan.defaultModel": {
+          "type": "string",
+          "default": "",
+          "description": "Başlangıçta yüklenecek model (son seçilen).",
+          "scope": "machine"
+        },
+        "yerelAjan.autoLoadModel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Motor başlayınca varsayılan modeli doğrudan GPU'ya yükle. Kapalıysa siz 'Yükle' diyene veya ilk mesajı yazana kadar bekler.",
+          "scope": "machine"
+        },
+        "yerelAjan.startBackendOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Editör açılır açılmaz yerel motoru (Python süreci) başlat. Kapalıyken (önerilen) motor yalnızca ilk mesajda ya da model işleminde başlar; o zamana kadar eklenti bellek ve işlemci kullanmaz."
+        },
+        "yerelAjan.idleUnloadMinutes": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "description": "Bu süre (dakika) boyunca kullanılmazsa yüklü modeli GPU/RAM belleğinden boşaltır ve yerel motoru (Python süreci) kapatır; sonraki kullanımda kendiliğinden yeniden başlar (0 = devre dışı).",
+          "scope": "machine"
+        },
+        "yerelAjan.quantization": {
+          "type": "string",
+          "enum": [
+            "none",
+            "8bit",
+            "4bit"
+          ],
+          "enumDescriptions": [
+            "Tam hassasiyet (fp16/bf16)",
+            "bitsandbytes 8-bit",
+            "bitsandbytes 4-bit NF4 (önerilen)"
+          ],
+          "default": "4bit",
+          "description": "Model yükleme quantization modu.",
+          "scope": "machine"
+        },
+        "yerelAjan.dtype": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "float16",
+            "bfloat16"
+          ],
+          "default": "auto",
+          "description": "Hesaplama veri tipi.",
+          "scope": "machine"
+        },
+        "yerelAjan.maxNewTokens": {
+          "type": "number",
+          "default": 2048,
+          "minimum": 64,
+          "description": "Yanıt başına en fazla yeni token (bağlam penceresinin yarısını aşamaz)."
+        },
+        "yerelAjan.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Örnekleme sıcaklığı (0 = deterministik)."
+        },
+        "yerelAjan.enableThinking": {
+          "type": "boolean",
+          "default": true,
+          "description": "Düşünme yetenekli modellerde (<think>, örn. Qwen3, DeepSeek-R1) adım adım düşünme modunu etkinleştir. Kapalıyken doğrudan yanıt üretir (daha hızlı)."
+        },
+        "yerelAjan.contextLength": {
+          "type": "number",
+          "default": 8192,
+          "minimum": 1024,
+          "description": "Bağlam penceresi (token). Eski mesajlar buna göre kırpılır. GGUF modellerde değişince model yeniden yüklenir; modelin kendi sınırını aşan değerler o sınıra indirilir."
+        },
+        "yerelAjan.maxAgentSteps": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "description": "Ajan modunda en fazla araç adımı."
+        },
+        "yerelAjan.backendPort": {
+          "type": "number",
+          "default": 0,
+          "description": "Backend portu (0 = otomatik boş port).",
+          "scope": "machine",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "yerelAjan.hfEndpoint": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Hugging Face ayna adresi (örn. `https://hf-mirror.com`). Boşsa huggingface.co.",
+          "scope": "machine"
+        },
+        "yerelAjan.trustRemoteCode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Model deposundaki Python kodunun çalıştırılmasına izin ver (GÜVENLİK RİSKİ).",
+          "scope": "machine"
+        },
+        "yerelAjan.autoApproveReads": {
+          "type": "boolean",
+          "default": true,
+          "description": "Dosya okuma/listeleme/arama araçlarını onaysız çalıştır."
+        },
+        "yerelAjan.autoApproveWrites": {
+          "type": "boolean",
+          "default": false,
+          "description": "Dosya yazma/düzenleme araçlarını onaysız uygula. Yalnızca kullanıcı ayarlarından okunur.",
+          "scope": "machine"
+        },
+        "yerelAjan.autoApproveCommands": {
+          "type": "boolean",
+          "default": false,
+          "description": "Terminal komutlarını onaysız çalıştır (tehlikeli komutlar her zaman onay ister). Yalnızca kullanıcı ayarlarından okunur.",
+          "scope": "machine"
+        },
+        "yerelAjan.commandTimeoutSeconds": {
+          "type": "number",
+          "default": 120,
+          "description": "run_command zaman aşımı (saniye). Süre dolunca komut ve alt süreçleri sonlandırılır.",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:ts": "node scripts/run-tests.mjs",
+    "test:py": "node scripts/run-pytest.mjs",
+    "test": "npm run test:ts && npm run test:py",
+    "check": "npm run typecheck && npm run build && npm run test",
+    "package": "npm run typecheck && node esbuild.mjs --production && node -e \"for (const f of require('fs').readdirSync('.')) if (/^yerel-ajan-.*.vsix$/.test(f)) require('fs').unlinkSync(f)\" && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.0.0",
+    "dompurify": "^3.4.17",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.12.0",
+    "marked": "^12.0.2",
+    "typescript": "^7.0.2"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Güvenilmeyen çalışma alanlarında dosya yazma ve komut çalıştırma her zaman onay ister; çalışma alanı ayarları onay davranışını, Python yolunu ya da uzak kod çalıştırmayı değiştiremez.",
+      "restrictedConfigurations": [
+        "yerelAjan.autoApproveReads",
+        "yerelAjan.autoApproveWrites",
+        "yerelAjan.autoApproveCommands",
+        "yerelAjan.trustRemoteCode",
+        "yerelAjan.pythonPath"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Araçlar yerel dosya sistemi ve yerel kabuk gerektirir."
+    }
+  }
+}
