@@ -2,7 +2,7 @@
   "name": "yerel-ajan",
   "displayName": "Yerel Ajan",
   "description": "Ekran kartınızda (CUDA) yerel LLM'leri kendi Python motoruyla (transformers + PyTorch, GGUF için llama.cpp) çalıştıran, çalışma klasöründe kod okuyup yazan ajan.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "publisher": "yexsea",
   "license": "MIT",
   "repository": {

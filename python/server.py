@@ -47,7 +47,7 @@ jobs: dict[str, dict] = {}
 client_pids_lock = threading.Lock()
 client_pids: set[int] = set()
 
-VERSION = "0.1.6"  # package.json "version" ile aynı tutulur
+VERSION = "0.1.7"  # package.json "version" ile aynı tutulur
 TOKEN_ENV = "YEREL_AJAN_TOKEN"
 HEARTBEAT_SECONDS = 15.0
 

@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## 0.1.7 — 2026-12-08
+
+- Open VSX mağaza yayını ve depo bağlantıları (`repository`, `homepage`, `bugs`) pakete eklendi.
+
 ## 0.1.6 — 2026-12-05
 
 Arayüz ayrımı, çevrimdışı model önbelleği, paylaşımlı motor, yeni ajan araçları ve bellek/depolama optimizasyonları.
