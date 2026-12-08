@@ -56,7 +56,8 @@ const textarea = h('textarea', { class: 'input', rows: '1', placeholder: 'Bir ş
 const chipsEl = h('div', { class: 'chips' });
 const addBtn = h('button', { class: 'icon-btn', title: 'Bağlam ekle (dosya, seçim, problemler)', onclick: () => vscode.postMessage({ type: 'addContext' }) }, icon('plus'));
 const modeBtn = h('button', { class: 'pill-btn', title: 'Çalışma Modu (Sor / Düzenle / Ajan)' });
-const modelBtn = h('button', { class: 'pill-btn model-btn', title: 'Model ve Hassasiyet Seçimi' });
+const modelBtn = h('button', { class: 'pill-btn model-btn', title: 'Model Seçimi' });
+const quantBtn = h('button', { class: 'pill-btn', title: 'Hassasiyet (Quantization)' });
 const ctxBtn = h('button', { class: 'pill-btn', title: 'Bağlam Penceresi (Context Length)' });
 const tempBtn = h('button', { class: 'pill-btn', title: 'Örnekleme Sıcaklığı (Temperature)' });
 const thinkBtn = h('button', { class: 'pill-btn', title: 'Düşünme Modu (<think>) Aç / Kapat' });
@@ -68,7 +69,7 @@ const menu = h('div', { class: 'menu hidden' });
 const statsEl = h('span', { class: 'stats' });
 const banner = h('div', { class: 'banner hidden' });
 
-const settingsBar = h('div', { class: 'settings-bar' }, modelBtn, ctxBtn, tempBtn, thinkBtn, h('span', { class: 'spacer' }), powerBtn);
+const settingsBar = h('div', { class: 'settings-bar' }, modelBtn, quantBtn, ctxBtn, tempBtn, thinkBtn, h('span', { class: 'spacer' }), powerBtn);
 
 const composer = h(
   'div',
@@ -212,12 +213,12 @@ function renderToolbar() {
   const mode = MODES.find((m) => m.id === (s?.mode ?? 'agent'))!;
   modeBtn.replaceChildren(h('span', {}, mode.label), icon('chevron'));
 
-  // 1) Model Düğmesi (yalnızca model + hassasiyet)
+  // 1) Model Düğmesi (yalnızca model)
   let label = 'Model seç';
   if (s?.loading) {
     label = `${short(s.loading)} · yükleniyor`;
   } else if (s?.loaded) {
-    label = `${short(s.loaded.id)} · ${s.loaded.quantization}`;
+    label = `${short(s.loaded.id)}`;
   } else if (s?.models.length) {
     const ready = s.models.filter((m) => !m.incomplete);
     const def = ready.find((m) => m.id === s.defaultModel) ?? ready[0];
@@ -232,6 +233,11 @@ function renderToolbar() {
     label = 'Model indir';
   }
   modelBtn.replaceChildren(s?.loading ? h('span', { class: 'spinner' }) : icon('chip'), h('span', { class: 'ellipsis' }, label), icon('chevron'));
+
+  // 1b) Ayrı Hassasiyet (Quantization) Düğmesi
+  const curQuant = s?.loaded?.quantization ?? s?.quantization ?? '4bit';
+  const quantLabel = curQuant === 'none' ? 'bf16' : curQuant;
+  quantBtn.replaceChildren(h('span', {}, quantLabel), icon('chevron'));
 
   // 2) Ayrı Bağlam (Context) Düğmesi
   const ctxVal = s?.contextLength ?? 8192;
@@ -330,7 +336,14 @@ function chip(text: string, title: string, onRemove: () => void, ghost = false) 
   return h('span', { class: `chip${ghost ? ' ghost' : ''}`, title }, icon('file'), h('span', { class: 'ellipsis' }, text), h('button', { class: 'chip-x', title: 'Kaldır', onclick: onRemove }, icon('close')));
 }
 
+let openMenuAnchor: HTMLElement | null = null;
+
 function openMenu(anchor: HTMLElement, items: { label: string; desc?: string; checked?: boolean; onClick: () => void; separator?: boolean }[]) {
+  if (!menu.classList.contains('hidden') && openMenuAnchor === anchor) {
+    closeMenu();
+    return;
+  }
+  openMenuAnchor = anchor;
   menu.replaceChildren(
     ...items.map((it) =>
       it.separator
@@ -363,9 +376,10 @@ function openMenu(anchor: HTMLElement, items: { label: string; desc?: string; ch
 
 function closeMenu() {
   menu.classList.add('hidden');
+  openMenuAnchor = null;
 }
 
-const MENU_ANCHORS = [modeBtn, modelBtn, ctxBtn, tempBtn];
+const MENU_ANCHORS = [modeBtn, modelBtn, quantBtn, ctxBtn, tempBtn];
 document.addEventListener('click', (e) => {
   const target = e.target as Node;
   if (!menu.contains(target) && !MENU_ANCHORS.some((b) => b === target || b.contains(target))) {
@@ -383,7 +397,7 @@ modeBtn.addEventListener('click', () =>
   )
 );
 
-// Yalnızca Model ve Hassasiyet Menüsü (Bağlam ve Sıcaklık artık ayrı menülerde)
+// Yalnızca Model Menüsü
 modelBtn.addEventListener('click', () => {
   const s = state;
   const isSleeping = s?.backend === 'stopped';
@@ -399,32 +413,34 @@ modelBtn.addEventListener('click', () => {
       { label: "Modeli GPU'dan boşalt", desc: 'VRAM belleğini serbest bırakır', onClick: () => vscode.postMessage({ type: 'unloadModel' }) }
     );
   }
+  if (!items.length) {
+    items.push({ label: 'Model indir / yöneticiyi aç', desc: 'Henüz kurulu model yok', onClick: () => vscode.postMessage({ type: 'openManager' }) });
+  }
+  openMenu(modelBtn, items);
+});
+
+// Ayrı Hassasiyet (Quantization) Menüsü
+quantBtn.addEventListener('click', () => {
+  const s = state;
   const ref = s?.models.find((m) => m.id === (s?.loaded?.id ?? s?.defaultModel)) ?? s?.models[0];
   const QUANTS = [
     { id: '4bit', label: '4bit NF4', hint: 'en az VRAM, önerilen' },
     { id: '8bit', label: '8bit', hint: 'daha kaliteli, ~2 kat VRAM' },
     { id: 'none', label: 'Tam hassasiyet (bf16)', hint: 'en kaliteli, ~4 kat VRAM' },
   ];
-  if (ref) {
-    items.push({ separator: true });
-    for (const q of QUANTS) {
-      const info = ref.quants?.[q.id];
-      items.push({
-        label: `Hassasiyet: ${q.label}`,
+  const curQuant = s?.loaded?.quantization ?? s?.quantization;
+  openMenu(
+    quantBtn,
+    QUANTS.map((q) => {
+      const info = ref?.quants?.[q.id];
+      return {
+        label: q.label,
         desc: info && info.vram !== '—' ? `~${info.vram} · ${info.fit} · ${q.hint}` : q.hint,
-        checked: (s?.loaded?.quantization ?? s?.quantization) === q.id,
+        checked: curQuant === q.id,
         onClick: () => vscode.postMessage({ type: 'setQuant', quant: q.id }),
-      });
-    }
-  }
-  items.push(
-    ...(items.length ? [{ separator: true }] : []),
-    { label: 'Model indir...', desc: 'Hugging Face repo id veya doğrudan link', onClick: () => vscode.postMessage({ type: 'downloadPrompt' }) },
-    { label: '+ Harici Diskten Model Bağla...', desc: 'D:, E: vb. sürücüdeki .gguf veya klasörü bağla', onClick: () => vscode.postMessage({ type: 'linkExternal' }) },
-    { label: 'Model yöneticisini aç', desc: 'Hız testi, öneriler ve bellek analizi', onClick: () => vscode.postMessage({ type: 'openManager' }) },
-    { label: 'Proje kuralları (.yerel-ajan.md)', desc: 'Bu çalışma klasörüne özel ajan kuralları', onClick: () => vscode.postMessage({ type: 'openProjectRules' }) }
+      };
+    })
   );
-  openMenu(modelBtn, items);
 });
 
 // Ayrı Bağlam (Context Length) Menüsü
