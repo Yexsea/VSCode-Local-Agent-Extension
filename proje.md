@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Sürüm | 0.1.6 (2026-12-05) |
+| Sürüm | 0.1.7 (2026-12-08) |
 | Tür | VS Code / Antigravity IDE eklentisi + gömülü Python backend |
 | Diller | TypeScript (eklenti, webview), Python 3.10–3.13 (model motoru) |
 | Hedef platform | Windows 10/11 + NVIDIA GPU (CUDA). Linux kısmen, CPU modu çok yavaş, macOS desteklenmez |

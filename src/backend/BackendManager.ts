@@ -12,7 +12,7 @@ export type BackendState = 'stopped' | 'needsSetup' | 'settingUp' | 'starting' |
 
 const MAX_RESTARTS = 3;
 const HEALTH_TIMEOUT_MS = 90_000;
-const EXTENSION_VERSION = '0.1.6';
+const EXTENSION_VERSION = '0.1.7';
 
 interface ServerLockInfo {
   port: number;
