@@ -13,6 +13,7 @@ __pycache__/
 python/.venv/
 
 # Yerel / gizli
+proje.md
 .env
 *.log
 .DS_Store

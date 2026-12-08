@@ -1,0 +1,87 @@
+name: Yayınla (GitHub + Marketplace + Open VSX)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      publish_marketplace:
+        description: 'VS Code Marketplace''e yayınla'
+        type: boolean
+        default: true
+      publish_openvsx:
+        description: 'Open VSX Registry''ye yayınla'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Bağımlılıkları yükle
+        run: npm ci
+
+      - name: Etiket ve package.json sürümünü doğrula
+        if: github.ref_type == 'tag'
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          TAG_NAME="${GITHUB_REF_NAME}"
+          if [ "v${PKG_VER}" != "${TAG_NAME}" ]; then
+            echo "::error::Etiket (${TAG_NAME}) ile package.json sürümü (v${PKG_VER}) eşleşmiyor."
+            exit 1
+          fi
+
+      - name: Tip kontrolü ve testler
+        run: |
+          npm run typecheck
+          npm run test:ts
+
+      - name: VSIX paketle
+        id: pkg
+        run: |
+          npm run package
+          VSIX=$(ls -1 yerel-ajan-*.vsix | head -n 1)
+          echo "vsix=${VSIX}" >> "$GITHUB_OUTPUT"
+
+      - name: GitHub Release oluştur
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.pkg.outputs.vsix }}
+          generate_release_notes: true
+
+      - name: VS Code Marketplace'e yayınla
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            npx @vscode/vsce publish --packagePath "${{ steps.pkg.outputs.vsix }}"
+          else
+            echo "::notice::VSCE_PAT secret tanımlı değil; VS Code Marketplace yayını atlandı."
+          fi
+
+      - name: Open VSX Registry'ye yayınla
+        if: github.event_name != 'workflow_dispatch' || inputs.publish_openvsx
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx --yes ovsx publish "${{ steps.pkg.outputs.vsix }}" -p "$OVSX_PAT"
+          else
+            npx --yes ovsx publish "${{ steps.pkg.outputs.vsix }}"
+          fi
