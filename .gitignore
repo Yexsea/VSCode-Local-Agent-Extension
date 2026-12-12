@@ -12,8 +12,7 @@ __pycache__/
 .pytest_cache/
 python/.venv/
 
-
-
+# Ortam ve sistem dosyaları
 .env
 *.log
 .DS_Store

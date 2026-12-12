@@ -81,7 +81,7 @@ jobs:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
           if [ -n "$OVSX_PAT" ]; then
-            npx --yes ovsx publish "${{ steps.pkg.outputs.vsix }}" -p "$OVSX_PAT"
+            npx --yes ovsx publish "${{ steps.pkg.outputs.vsix }}" -p "$OVSX_PAT" || echo "::warning::Open VSX yayını atlandı (sürüm zaten yayında olabilir)."
           else
-            npx --yes ovsx publish "${{ steps.pkg.outputs.vsix }}"
+            echo "::notice::OVSX_PAT secret tanımlı değil; Open VSX yayını atlandı."
           fi

@@ -4,7 +4,7 @@
   "description": "Ekran kartınızda (CUDA) yerel LLM'leri kendi Python motoruyla (transformers + PyTorch, GGUF için llama.cpp) çalıştıran, çalışma klasöründe kod okuyup yazan ajan.",
   "version": "0.1.7",
   "publisher": "yexsea",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/Yexsea/VSCode-Local-Agent-Extension.git"

@@ -1,9 +1,27 @@
-MIT License
+Copyright (c) 2026 Yakishi (Yexsea). All Rights Reserved.
+Telif Hakkı (c) 2026 Yakishi (Yexsea). Tüm Hakları Saklıdır.
 
-Copyright (c) 2026 yexsea
+[TR]
+Bu yazılım ve kaynak kodları telif hakkı ile korunmaktadır. Depodaki kaynak
+kodları yalnızca inceleme ve portföy değerlendirmesi amacıyla görüntülenebilir.
+Derlenmiş eklenti paketi (.vsix) resmi yayın kanalları (Open VSX veya GitHub
+Releases) üzerinden indirilerek bireysel geliştirme ortamında kullanılabilir.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+Telif hakkı sahibinin önceden yazılı izni olmaksızın kaynak kodlarının veya
+herhangi bir bölümünün kopyalanması, değiştirilmesi, çoğaltılması, yeniden
+dağıtılması, alt lisanslanması veya ticari/kişisel başka projelerde
+kullanılması kesinlikle yasaktır.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+[EN]
+This software and its source code are protected by copyright law. The source
+code in this repository is made visible solely for code review and portfolio
+evaluation purposes. Official pre-packaged builds (.vsix) distributed via
+Open VSX or GitHub Releases may be installed and used for personal development.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+No part of this source code may be copied, modified, reproduced, redistributed,
+sublicensed, or used in any commercial or derivative work without the prior
+written permission of the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

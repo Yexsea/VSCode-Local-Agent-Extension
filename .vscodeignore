@@ -1,6 +1,5 @@
 .vscode/**
 .github/**
-
 .git/**
 .gitignore
 src/**
@@ -17,5 +16,4 @@ python/tests/**
 tsconfig.json
 esbuild.mjs
 package-lock.json
-
 *.vsix
